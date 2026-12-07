@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 7 December 2026
+
+- Opening the world map in combat no longer gives "Interface action failed because of an AddOn". The dots come when the fight is over.
+- The button on the world map can be moved: hold down Shift and drag it.
+- With Mini Tweaker or Flight Hub installed as well, the addons share one button on the world map, with a submenu for each of them.
+
 ## 0.1.0 - 18 November 2026
 
 - Hunter pets on the zone maps: a dot in the colour of the beast's family. Point at a dot to see the beast, its levels and its family, and whether it is rare or elite.

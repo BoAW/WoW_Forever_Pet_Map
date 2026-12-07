@@ -23,7 +23,6 @@ local RARITIES = {
 }
 
 local provider
-local mapButton
 
 local function FormatLevels(minLevel, maxLevel)
     return ("%d-%d"):format(minLevel, maxLevel)
@@ -132,6 +131,17 @@ function PetMapPinMixin:OnMouseLeave()
     GameTooltip:Hide()
 end
 
+-- In combat the game blocks two calls an addon's map pins make when they are acquired
+-- (SetPassThroughButtons and SetPropagateMouseClicks), which gives "Interface action failed
+-- because of an AddOn". The pins are therefore made when the fight is over.
+local combatEvents = CreateFrame("Frame")
+combatEvents:SetScript("OnEvent", function()
+    combatEvents:UnregisterEvent("PLAYER_REGEN_ENABLED")
+    if provider and provider:GetMap() then
+        provider:RefreshAllData()
+    end
+end)
+
 local function SetupProvider()
     provider = CreateFromMixins(MapCanvasDataProviderMixin)
 
@@ -141,6 +151,10 @@ local function SetupProvider()
 
     function provider:RefreshAllData()
         self:RemoveAllData()
+        if InCombatLockdown() then
+            combatEvents:RegisterEvent("PLAYER_REGEN_ENABLED")
+            return
+        end
         local mode = PetMapDB.show
         local size = DOT_SIZE[mode]
         if not size then
@@ -168,14 +182,11 @@ end
 
 -- The button on the map and its menu.
 
-local function UpdateButton()
-    if mapButton then
-        mapButton.Icon:SetDesaturated(FindChoice(MODES, PetMapDB.show).value == "off")
-    end
-end
-
 local function Update()
-    UpdateButton()
+    -- The button on the world map is grey while Show is Off.
+    if ForeverMapButton then
+        ForeverMapButton.Update()
+    end
     if provider and provider:GetMap() then
         provider:RefreshAllData()
     end
@@ -184,17 +195,15 @@ local function Update()
     end
 end
 
-local function ShowButtonTooltip(self)
-    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("Pet Map")
-    GameTooltip:AddDoubleLine("Show", FindChoice(MODES, PetMapDB.show).label, 1, 1, 1, 1, 1, 1)
-    GameTooltip:AddDoubleLine("Which", FindChoice(RARITIES, PetMapDB.rarity).label, 1, 1, 1, 1, 1, 1)
-    GameTooltip:AddDoubleLine("Minimap", PetMapDB.minimap and "On" or "Off", 1, 1, 1, 1, 1, 1)
+local function AddButtonTooltip(tooltip)
+    tooltip:AddLine("Pet Map")
+    tooltip:AddDoubleLine("Show", FindChoice(MODES, PetMapDB.show).label, 1, 1, 1, 1, 1, 1)
+    tooltip:AddDoubleLine("Which", FindChoice(RARITIES, PetMapDB.rarity).label, 1, 1, 1, 1, 1, 1)
+    tooltip:AddDoubleLine("Minimap", PetMapDB.minimap and "On" or "Off", 1, 1, 1, 1, 1, 1)
     if next(GetHidden("family")) or next(GetHidden("beast")) then
-        GameTooltip:AddLine("Some families or beasts are hidden.", 1, 0.82, 0)
+        tooltip:AddLine("Some families or beasts are hidden.", 1, 0.82, 0)
     end
-    GameTooltip:AddLine("Click to choose.", 1, 1, 1)
-    GameTooltip:Show()
+    tooltip:AddLine("Click to choose.", 1, 1, 1)
 end
 
 -- Changes the value through the setting itself, so the settings page follows.
@@ -298,72 +307,50 @@ local function GetBeastItems(beasts)
     return items
 end
 
--- A round button like the game's minimap buttons: icon, dark background and ring.
-local function CreateRoundButton(name, parent)
-    local button = CreateFrame("Button", name, parent)
-    button:SetSize(31, 31)
-    button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-
-    local background = button:CreateTexture(nil, "BACKGROUND")
-    background:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
-    background:SetSize(20, 20)
-    background:SetPoint("TOPLEFT", 7, -5)
-
-    button.Icon = button:CreateTexture(nil, "ARTWORK")
-    button.Icon:SetTexture(ICON)
-    button.Icon:SetSize(17, 17)
-    button.Icon:SetPoint("TOPLEFT", 7, -6)
-    button.Icon:SetTexCoord(0.05, 0.95, 0.05, 0.95)
-
-    local border = button:CreateTexture(nil, "OVERLAY")
-    border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-    border:SetSize(53, 53)
-    border:SetPoint("TOPLEFT")
-
-    return button
+-- The choices in the menu of the round button on the world map, which Pet Map shares with
+-- Mini Tweaker and Flight Hub (map_button.lua).
+local function BuildMapMenu(root)
+    AddMenuSection(root, "Show", "show", MODES)
+    root:CreateCheckbox("Show on minimap", function()
+        return PetMapDB.minimap
+    end, function()
+        SetOption("minimap", not PetMapDB.minimap)
+        return MenuResponse and MenuResponse.Refresh
+    end)
+    root:CreateDivider()
+    AddMenuSection(root, "Which", "rarity", RARITIES)
+    root:CreateDivider()
+    AddTickSubmenu(root, "Families", "family", GetFamilyItems())
+    local mapID = WorldMapFrame:GetMapID()
+    local mapInfo = mapID and C_Map.GetMapInfo(mapID)
+    local beasts = mapInfo and ns.HUNTER_PETS[mapInfo.name]
+    if beasts then
+        AddTickSubmenu(root, "Beasts in " .. mapInfo.name, "beast", GetBeastItems(beasts))
+    end
 end
 
--- A round button in the top right corner of the map that opens a menu with the choices.
-local function SetupButton()
-    local scrollContainer = WorldMapFrame.ScrollContainer
-    local button = CreateRoundButton("PetMapButton", WorldMapFrame)
-    button:SetPoint("TOPRIGHT", scrollContainer, "TOPRIGHT", -4, -4)
-    -- Above the map's pins, which are drawn on the map's canvas.
-    button:SetFrameLevel(scrollContainer:GetFrameLevel() + 1000)
-    button:RegisterForClicks("LeftButtonUp")
-    button:SetScript("OnClick", function(self)
-        GameTooltip:Hide()
-        MenuUtil.CreateContextMenu(self, function(_, root)
-            AddMenuSection(root, "Show", "show", MODES)
-            root:CreateCheckbox("Show on minimap", function()
-                return PetMapDB.minimap
-            end, function()
-                SetOption("minimap", not PetMapDB.minimap)
-                return MenuResponse and MenuResponse.Refresh
-            end)
-            root:CreateDivider()
-            AddMenuSection(root, "Which", "rarity", RARITIES)
-            root:CreateDivider()
-            AddTickSubmenu(root, "Families", "family", GetFamilyItems())
-            local mapID = WorldMapFrame:GetMapID()
-            local mapInfo = mapID and C_Map.GetMapInfo(mapID)
-            local beasts = mapInfo and ns.HUNTER_PETS[mapInfo.name]
-            if beasts then
-                AddTickSubmenu(root, "Beasts in " .. mapInfo.name, "beast", GetBeastItems(beasts))
-            end
-        end)
-    end)
-    button:SetScript("OnEnter", ShowButtonTooltip)
-    button:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
-    mapButton = button
-    UpdateButton()
+local function RegisterMapButton()
+    ForeverMapButton:Register({
+        name = "Pet Map",
+        order = 2,
+        icon = ICON,
+        buildMenu = BuildMapMenu,
+        addTooltip = AddButtonTooltip,
+        isActive = function()
+            return FindChoice(MODES, PetMapDB.show).value ~= "off"
+        end,
+        getPlace = function()
+            return PetMapDB.mapButtonPlace
+        end,
+        setPlace = function(place)
+            PetMapDB.mapButtonPlace = place
+        end,
+    })
 end
 
 local function SetupMap()
     SetupProvider()
-    SetupButton()
+    RegisterMapButton()
 end
 
 -- The settings page: the choices, and a line about the button on the map.
