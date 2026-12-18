@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 - 18 December 2026
+
+- German, French, Korean, Brazilian Portuguese, Russian and Chinese (simplified and traditional). The beasts are also found on the zone maps when the game is in another language.
+
 ## 0.2.0 - 7 December 2026
 
 - Opening the world map in combat no longer gives "Interface action failed because of an AddOn". The dots come when the fight is over.

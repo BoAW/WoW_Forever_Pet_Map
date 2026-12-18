@@ -1,10 +1,26 @@
 ## Interface: 16001
-## Version: 0.2.0
+## Version: 0.3.0
 ## Title: Pet Map
 ## Author: Féone Hunt - EU - PVE
 ## Notes: Shows where the beasts a hunter can tame are found on the zone maps and the minimap.
+## Notes-deDE: Zeigt auf den Zonenkarten und der Minimap, wo die Tiere zu finden sind, die ein Jäger zähmen kann.
+## Notes-frFR: Montre sur les cartes de zone et la minicarte où se trouvent les bêtes qu'un chasseur peut apprivoiser.
+## Notes-koKR: 사냥꾼이 길들일 수 있는 야수가 있는 곳을 지역 지도와 미니맵에 표시합니다.
+## Notes-ptBR: Mostra nos mapas de zona e no minimapa onde estão as feras que um caçador pode domar.
+## Notes-ruRU: Показывает на картах зон и мини-карте, где водятся звери, которых может приручить охотник.
+## Notes-zhCN: 在区域地图和小地图上显示猎人可驯服野兽的位置。
+## Notes-zhTW: 在區域地圖和小地圖上顯示獵人可馴服野獸的位置。
 ## SavedVariables: PetMapDB
 
+locales\locales.lua
+locales\deDE.lua
+locales\frFR.lua
+locales\koKR.lua
+locales\ptBR.lua
+locales\ruRU.lua
+locales\zhCN.lua
+locales\zhTW.lua
+zone_names.lua
 map_button.lua
 data\hunter_pets.lua
 pet_map.lua

@@ -53,8 +53,9 @@ local function GetPlayerZoneMap()
         if not mapInfo then
             return nil
         end
-        if ns.HUNTER_PETS[mapInfo.name] then
-            return mapID, mapInfo.name
+        local zone = ns.EnglishZoneName(mapID)
+        if ns.HUNTER_PETS[zone] then
+            return mapID, zone
         end
         if mapInfo.mapType and mapInfo.mapType <= Enum.UIMapType.Zone then
             return nil
