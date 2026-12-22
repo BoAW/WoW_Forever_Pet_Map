@@ -1,55 +1,62 @@
+local _, ns = ...
+
 if GetLocale() ~= "zhCN" then
     return
 end
 
-local _, ns = ...
-local L = ns.L
-
-L["Bat"] = "蝙蝠"
-L["Bear"] = "熊"
-L["Bird of Prey"] = "猛禽"
-L["Boar"] = "野猪"
-L["Carrion Bird"] = "食腐鸟"
-L["Cat"] = "豹"
-L["Crab"] = "螃蟹"
-L["Crocolisk"] = "鳄鱼"
-L["Fox"] = "狐狸"
-L["Gorilla"] = "猩猩"
-L["Hyena"] = "土狼"
-L["Raptor"] = "迅猛龙"
-L["Scorpid"] = "蝎子"
-L["Spider"] = "蜘蛛"
-L["Tallstrider"] = "陆行鸟"
-L["Turtle"] = "海龟"
-L["Wind Serpent"] = "风蛇"
-L["Wolf"] = "狼"
-L["Off"] = "关闭"
-L["One per beast"] = "每种野兽一个"
-L["All spawns"] = "所有刷新点"
-L["All"] = "全部"
-L["Rares only"] = "仅稀有"
-L["Not rares"] = "非稀有"
-L["Rare elite"] = "稀有精英"
-L["Rare"] = "稀有"
-L["Elite"] = "精英"
-L["Show"] = "显示"
-L["Which"] = "哪些"
-L["Minimap"] = "小地图"
-L["On"] = "开启"
-L["Some families or beasts are hidden."] = "部分家族或野兽已隐藏。"
-L["Click to choose."] = "点击选择。"
-L["Show all"] = "全部显示"
-L["Hide all"] = "全部隐藏"
-L["Show on minimap"] = "在小地图上显示"
-L["Families"] = "家族"
-L["Beasts in %s"] = "%s的野兽"
-L["Show hunter pets"] = "显示猎人宠物"
-L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."] = "在区域地图上显示猎人可以驯服的野兽。指向一个可查看野兽、等级和家族。"
-L["One per beast: one dot in the middle of where the beast is found."] = "每种野兽一个：在野兽出没区域中央显示一个点。"
-L["All spawns: a dot for every place the beast can be found."] = "所有刷新点：野兽可能出现的每个地点都显示一个点。"
-L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."] = "在小地图上显示你附近的猎人宠物，即使世界地图上已关闭。世界地图的“显示”设为关闭时，小地图每种野兽显示一个点。"
-L["Which hunter pets"] = "哪些猎人宠物"
-L["Shows all hunter pets, only the rare ones or only those that are not rare."] = "显示全部猎人宠物、仅稀有的或仅非稀有的。"
-L["You can also change these with the button in the top right corner of the world map."] = "也可以用世界地图右上角的按钮更改这些设置。"
-L["Click to choose what the map shows."] = "点击选择地图显示的内容。"
-L["Shift and drag to move the button."] = "按住Shift拖动可移动按钮。"
+ns.AddTexts({
+    PetMap = {
+        Off = "关闭",
+        OnePerBeast = "每种野兽一个",
+        AllSpawns = "所有刷新点",
+        All = "全部",
+        RaresOnly = "仅稀有",
+        NotRares = "非稀有",
+        RareElite = "稀有精英",
+        Rare = "稀有",
+        Elite = "精英",
+        Show = "显示",
+        Which = "哪些",
+        Minimap = "小地图",
+        On = "开启",
+        SomeFamiliesOrBeastsAre = "部分家族或野兽已隐藏。",
+        ClickToChoose = "点击选择。",
+        ShowAll = "全部显示",
+        HideAll = "全部隐藏",
+        ShowOnMinimap = "在小地图上显示",
+        Families = "家族",
+        BeastsInN = "%s的野兽",
+        ShowHunterPets = "显示猎人宠物",
+        ShowsBeastsHunterCanTame = "在区域地图上显示猎人可以驯服的野兽。指向一个可查看野兽、等级和家族。",
+        OnePerBeastOneDot = "每种野兽一个：在野兽出没区域中央显示一个点。",
+        AllSpawnsDotForEvery = "所有刷新点：野兽可能出现的每个地点都显示一个点。",
+        ShowsHunterPetsNearYou = "在小地图上显示你附近的猎人宠物，即使世界地图上已关闭。世界地图的“显示”设为关闭时，小地图每种野兽显示一个点。",
+        WhichHunterPets = "哪些猎人宠物",
+        ShowsAllHunterPetsOnly = "显示全部猎人宠物、仅稀有的或仅非稀有的。",
+        YouCanAlsoChangeThese = "也可以用世界地图右上角的按钮更改这些设置。",
+    },
+    MapButton = {
+        ClickToChooseWhatMap = "点击选择地图显示的内容。",
+        ShiftAndDragToMove = "按住Shift拖动可移动按钮。",
+    },
+    Families = {
+        Bat = "蝙蝠",
+        Bear = "熊",
+        BirdOfPrey = "猛禽",
+        Boar = "野猪",
+        CarrionBird = "食腐鸟",
+        Cat = "豹",
+        Crab = "螃蟹",
+        Crocolisk = "鳄鱼",
+        Fox = "狐狸",
+        Gorilla = "猩猩",
+        Hyena = "土狼",
+        Raptor = "迅猛龙",
+        Scorpid = "蝎子",
+        Spider = "蜘蛛",
+        Tallstrider = "陆行鸟",
+        Turtle = "海龟",
+        WindSerpent = "风蛇",
+        Wolf = "狼",
+    },
+})

@@ -1,55 +1,62 @@
+local _, ns = ...
+
 if GetLocale() ~= "frFR" then
     return
 end
 
-local _, ns = ...
-local L = ns.L
-
-L["Bat"] = "Chauve-souris"
-L["Bear"] = "Ours"
-L["Bird of Prey"] = "Oiseau de proie"
-L["Boar"] = "Sanglier"
-L["Carrion Bird"] = "Charognard"
-L["Cat"] = "Félin"
-L["Crab"] = "Crabe"
-L["Crocolisk"] = "Crocilisque"
-L["Fox"] = "Renard"
-L["Gorilla"] = "Gorille"
-L["Hyena"] = "Hyène"
-L["Raptor"] = "Raptor"
-L["Scorpid"] = "Scorpide"
-L["Spider"] = "Araignée"
-L["Tallstrider"] = "Haut-trotteur"
-L["Turtle"] = "Tortue"
-L["Wind Serpent"] = "Serpent des vents"
-L["Wolf"] = "Loup"
-L["Off"] = "Désactivé"
-L["One per beast"] = "Un par bête"
-L["All spawns"] = "Toutes les apparitions"
-L["All"] = "Toutes"
-L["Rares only"] = "Rares uniquement"
-L["Not rares"] = "Sauf les rares"
-L["Rare elite"] = "Élite rare"
-L["Rare"] = "Rare"
-L["Elite"] = "Élite"
-L["Show"] = "Afficher"
-L["Which"] = "Lesquelles"
-L["Minimap"] = "Minicarte"
-L["On"] = "Activé"
-L["Some families or beasts are hidden."] = "Certaines familles ou bêtes sont masquées."
-L["Click to choose."] = "Cliquez pour choisir."
-L["Show all"] = "Tout afficher"
-L["Hide all"] = "Tout masquer"
-L["Show on minimap"] = "Afficher sur la minicarte"
-L["Families"] = "Familles"
-L["Beasts in %s"] = "Bêtes : %s"
-L["Show hunter pets"] = "Afficher les familiers de chasseur"
-L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."] = "Affiche sur les cartes de zone les bêtes qu'un chasseur peut apprivoiser. Survolez-en une pour voir la bête, ses niveaux et sa famille."
-L["One per beast: one dot in the middle of where the beast is found."] = "Un par bête : un point au centre de la zone où se trouve la bête."
-L["All spawns: a dot for every place the beast can be found."] = "Toutes les apparitions : un point pour chaque endroit où la bête peut se trouver."
-L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."] = "Affiche les familiers de chasseur proches sur la minicarte, même s'ils sont désactivés sur la carte du monde. Si Afficher est sur Désactivé sur la carte du monde, la minicarte montre un point par bête."
-L["Which hunter pets"] = "Quels familiers de chasseur"
-L["Shows all hunter pets, only the rare ones or only those that are not rare."] = "Affiche tous les familiers de chasseur, seulement les rares ou seulement ceux qui ne sont pas rares."
-L["You can also change these with the button in the top right corner of the world map."] = "Vous pouvez aussi les modifier avec le bouton en haut à droite de la carte du monde."
-L["Click to choose what the map shows."] = "Cliquez pour choisir ce qu'affiche la carte."
-L["Shift and drag to move the button."] = "Maj + glisser pour déplacer le bouton."
+ns.AddTexts({
+    PetMap = {
+        Off = "Désactivé",
+        OnePerBeast = "Un par bête",
+        AllSpawns = "Toutes les apparitions",
+        All = "Toutes",
+        RaresOnly = "Rares uniquement",
+        NotRares = "Sauf les rares",
+        RareElite = "Élite rare",
+        Rare = "Rare",
+        Elite = "Élite",
+        Show = "Afficher",
+        Which = "Lesquelles",
+        Minimap = "Minicarte",
+        On = "Activé",
+        SomeFamiliesOrBeastsAre = "Certaines familles ou bêtes sont masquées.",
+        ClickToChoose = "Cliquez pour choisir.",
+        ShowAll = "Tout afficher",
+        HideAll = "Tout masquer",
+        ShowOnMinimap = "Afficher sur la minicarte",
+        Families = "Familles",
+        BeastsInN = "Bêtes : %s",
+        ShowHunterPets = "Afficher les familiers de chasseur",
+        ShowsBeastsHunterCanTame = "Affiche sur les cartes de zone les bêtes qu'un chasseur peut apprivoiser. Survolez-en une pour voir la bête, ses niveaux et sa famille.",
+        OnePerBeastOneDot = "Un par bête : un point au centre de la zone où se trouve la bête.",
+        AllSpawnsDotForEvery = "Toutes les apparitions : un point pour chaque endroit où la bête peut se trouver.",
+        ShowsHunterPetsNearYou = "Affiche les familiers de chasseur proches sur la minicarte, même s'ils sont désactivés sur la carte du monde. Si Afficher est sur Désactivé sur la carte du monde, la minicarte montre un point par bête.",
+        WhichHunterPets = "Quels familiers de chasseur",
+        ShowsAllHunterPetsOnly = "Affiche tous les familiers de chasseur, seulement les rares ou seulement ceux qui ne sont pas rares.",
+        YouCanAlsoChangeThese = "Vous pouvez aussi les modifier avec le bouton en haut à droite de la carte du monde.",
+    },
+    MapButton = {
+        ClickToChooseWhatMap = "Cliquez pour choisir ce qu'affiche la carte.",
+        ShiftAndDragToMove = "Maj + glisser pour déplacer le bouton.",
+    },
+    Families = {
+        Bat = "Chauve-souris",
+        Bear = "Ours",
+        BirdOfPrey = "Oiseau de proie",
+        Boar = "Sanglier",
+        CarrionBird = "Charognard",
+        Cat = "Félin",
+        Crab = "Crabe",
+        Crocolisk = "Crocilisque",
+        Fox = "Renard",
+        Gorilla = "Gorille",
+        Hyena = "Hyène",
+        Raptor = "Raptor",
+        Scorpid = "Scorpide",
+        Spider = "Araignée",
+        Tallstrider = "Haut-trotteur",
+        Turtle = "Tortue",
+        WindSerpent = "Serpent des vents",
+        Wolf = "Loup",
+    },
+})

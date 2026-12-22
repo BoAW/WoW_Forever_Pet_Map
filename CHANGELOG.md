@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 22 December 2026
+
+- Internal clean-up of the language files.
+
 ## 0.3.0 - 18 December 2026
 
 - German, French, Korean, Brazilian Portuguese, Russian and Chinese (simplified and traditional). The beasts are also found on the zone maps when the game is in another language.

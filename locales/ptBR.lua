@@ -1,55 +1,62 @@
+local _, ns = ...
+
 if GetLocale() ~= "ptBR" then
     return
 end
 
-local _, ns = ...
-local L = ns.L
-
-L["Bat"] = "Morcego"
-L["Bear"] = "Urso"
-L["Bird of Prey"] = "Ave de Rapina"
-L["Boar"] = "Javali"
-L["Carrion Bird"] = "Carniçal"
-L["Cat"] = "Felino"
-L["Crab"] = "Caranguejo"
-L["Crocolisk"] = "Crocolisco"
-L["Fox"] = "Raposa"
-L["Gorilla"] = "Gorila"
-L["Hyena"] = "Hiena"
-L["Raptor"] = "Raptor"
-L["Scorpid"] = "Escorpídeo"
-L["Spider"] = "Aranha"
-L["Tallstrider"] = "Moa"
-L["Turtle"] = "Tartaruga"
-L["Wind Serpent"] = "Serpente Alada"
-L["Wolf"] = "Lobo"
-L["Off"] = "Desligado"
-L["One per beast"] = "Um por fera"
-L["All spawns"] = "Todos os locais"
-L["All"] = "Todos"
-L["Rares only"] = "Somente raros"
-L["Not rares"] = "Não raros"
-L["Rare elite"] = "Elite raro"
-L["Rare"] = "Raro"
-L["Elite"] = "Elite"
-L["Show"] = "Mostrar"
-L["Which"] = "Quais"
-L["Minimap"] = "Minimapa"
-L["On"] = "Ligado"
-L["Some families or beasts are hidden."] = "Algumas famílias ou feras estão ocultas."
-L["Click to choose."] = "Clique para escolher."
-L["Show all"] = "Mostrar todos"
-L["Hide all"] = "Ocultar todos"
-L["Show on minimap"] = "Mostrar no minimapa"
-L["Families"] = "Famílias"
-L["Beasts in %s"] = "Feras em %s"
-L["Show hunter pets"] = "Mostrar ajudantes de caçador"
-L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."] = "Mostra nos mapas de zona as feras que um caçador pode domar. Aponte para uma para ver a fera, seus níveis e sua família."
-L["One per beast: one dot in the middle of where the beast is found."] = "Um por fera: um ponto no meio de onde a fera é encontrada."
-L["All spawns: a dot for every place the beast can be found."] = "Todos os locais: um ponto para cada lugar onde a fera pode ser encontrada."
-L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."] = "Mostra os ajudantes de caçador perto de você no minimapa, mesmo quando desligados no mapa-múndi. Com Mostrar do mapa-múndi em Desligado, o minimapa mostra um ponto por fera."
-L["Which hunter pets"] = "Quais ajudantes de caçador"
-L["Shows all hunter pets, only the rare ones or only those that are not rare."] = "Mostra todos os ajudantes de caçador, só os raros ou só os que não são raros."
-L["You can also change these with the button in the top right corner of the world map."] = "Você também pode mudar isso com o botão no canto superior direito do mapa-múndi."
-L["Click to choose what the map shows."] = "Clique para escolher o que o mapa mostra."
-L["Shift and drag to move the button."] = "Shift e arraste para mover o botão."
+ns.AddTexts({
+    PetMap = {
+        Off = "Desligado",
+        OnePerBeast = "Um por fera",
+        AllSpawns = "Todos os locais",
+        All = "Todos",
+        RaresOnly = "Somente raros",
+        NotRares = "Não raros",
+        RareElite = "Elite raro",
+        Rare = "Raro",
+        Elite = "Elite",
+        Show = "Mostrar",
+        Which = "Quais",
+        Minimap = "Minimapa",
+        On = "Ligado",
+        SomeFamiliesOrBeastsAre = "Algumas famílias ou feras estão ocultas.",
+        ClickToChoose = "Clique para escolher.",
+        ShowAll = "Mostrar todos",
+        HideAll = "Ocultar todos",
+        ShowOnMinimap = "Mostrar no minimapa",
+        Families = "Famílias",
+        BeastsInN = "Feras em %s",
+        ShowHunterPets = "Mostrar ajudantes de caçador",
+        ShowsBeastsHunterCanTame = "Mostra nos mapas de zona as feras que um caçador pode domar. Aponte para uma para ver a fera, seus níveis e sua família.",
+        OnePerBeastOneDot = "Um por fera: um ponto no meio de onde a fera é encontrada.",
+        AllSpawnsDotForEvery = "Todos os locais: um ponto para cada lugar onde a fera pode ser encontrada.",
+        ShowsHunterPetsNearYou = "Mostra os ajudantes de caçador perto de você no minimapa, mesmo quando desligados no mapa-múndi. Com Mostrar do mapa-múndi em Desligado, o minimapa mostra um ponto por fera.",
+        WhichHunterPets = "Quais ajudantes de caçador",
+        ShowsAllHunterPetsOnly = "Mostra todos os ajudantes de caçador, só os raros ou só os que não são raros.",
+        YouCanAlsoChangeThese = "Você também pode mudar isso com o botão no canto superior direito do mapa-múndi.",
+    },
+    MapButton = {
+        ClickToChooseWhatMap = "Clique para escolher o que o mapa mostra.",
+        ShiftAndDragToMove = "Shift e arraste para mover o botão.",
+    },
+    Families = {
+        Bat = "Morcego",
+        Bear = "Urso",
+        BirdOfPrey = "Ave de Rapina",
+        Boar = "Javali",
+        CarrionBird = "Carniçal",
+        Cat = "Felino",
+        Crab = "Caranguejo",
+        Crocolisk = "Crocolisco",
+        Fox = "Raposa",
+        Gorilla = "Gorila",
+        Hyena = "Hiena",
+        Raptor = "Raptor",
+        Scorpid = "Escorpídeo",
+        Spider = "Aranha",
+        Tallstrider = "Moa",
+        Turtle = "Tartaruga",
+        WindSerpent = "Serpente Alada",
+        Wolf = "Lobo",
+    },
+})

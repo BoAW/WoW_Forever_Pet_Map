@@ -1,55 +1,62 @@
+local _, ns = ...
+
 if GetLocale() ~= "koKR" then
     return
 end
 
-local _, ns = ...
-local L = ns.L
-
-L["Bat"] = "박쥐"
-L["Bear"] = "곰"
-L["Bird of Prey"] = "맹금"
-L["Boar"] = "멧돼지"
-L["Carrion Bird"] = "독수리"
-L["Cat"] = "살쾡이"
-L["Crab"] = "게"
-L["Crocolisk"] = "악어"
-L["Fox"] = "여우"
-L["Gorilla"] = "고릴라"
-L["Hyena"] = "하이에나"
-L["Raptor"] = "랩터"
-L["Scorpid"] = "전갈"
-L["Spider"] = "거미"
-L["Tallstrider"] = "타조"
-L["Turtle"] = "거북"
-L["Wind Serpent"] = "천둥매"
-L["Wolf"] = "늑대"
-L["Off"] = "끔"
-L["One per beast"] = "야수마다 하나"
-L["All spawns"] = "모든 출현 위치"
-L["All"] = "전체"
-L["Rares only"] = "희귀만"
-L["Not rares"] = "희귀 제외"
-L["Rare elite"] = "희귀 정예"
-L["Rare"] = "희귀"
-L["Elite"] = "정예"
-L["Show"] = "표시"
-L["Which"] = "대상"
-L["Minimap"] = "미니맵"
-L["On"] = "켬"
-L["Some families or beasts are hidden."] = "일부 계열이나 야수가 숨겨져 있습니다."
-L["Click to choose."] = "클릭하여 고릅니다."
-L["Show all"] = "모두 표시"
-L["Hide all"] = "모두 숨기기"
-L["Show on minimap"] = "미니맵에 표시"
-L["Families"] = "계열"
-L["Beasts in %s"] = "%s의 야수"
-L["Show hunter pets"] = "사냥꾼 야수 표시"
-L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."] = "사냥꾼이 길들일 수 있는 야수를 지역 지도에 표시합니다. 가리키면 야수, 레벨, 계열을 볼 수 있습니다."
-L["One per beast: one dot in the middle of where the beast is found."] = "야수마다 하나: 야수가 나오는 곳의 가운데에 점 하나."
-L["All spawns: a dot for every place the beast can be found."] = "모든 출현 위치: 야수가 나올 수 있는 모든 곳에 점 하나씩."
-L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."] = "주변의 사냥꾼 야수를 미니맵에 표시합니다. 세계 지도에서 꺼 두었어도 표시됩니다. 세계 지도의 표시가 끔이면 미니맵에는 야수마다 점 하나가 표시됩니다."
-L["Which hunter pets"] = "표시할 사냥꾼 야수"
-L["Shows all hunter pets, only the rare ones or only those that are not rare."] = "모든 사냥꾼 야수, 희귀한 것만, 또는 희귀하지 않은 것만 표시합니다."
-L["You can also change these with the button in the top right corner of the world map."] = "세계 지도 오른쪽 위의 버튼으로도 바꿀 수 있습니다."
-L["Click to choose what the map shows."] = "클릭하여 지도에 표시할 항목을 고릅니다."
-L["Shift and drag to move the button."] = "Shift를 누른 채 끌어서 버튼을 옮깁니다."
+ns.AddTexts({
+    PetMap = {
+        Off = "끔",
+        OnePerBeast = "야수마다 하나",
+        AllSpawns = "모든 출현 위치",
+        All = "전체",
+        RaresOnly = "희귀만",
+        NotRares = "희귀 제외",
+        RareElite = "희귀 정예",
+        Rare = "희귀",
+        Elite = "정예",
+        Show = "표시",
+        Which = "대상",
+        Minimap = "미니맵",
+        On = "켬",
+        SomeFamiliesOrBeastsAre = "일부 계열이나 야수가 숨겨져 있습니다.",
+        ClickToChoose = "클릭하여 고릅니다.",
+        ShowAll = "모두 표시",
+        HideAll = "모두 숨기기",
+        ShowOnMinimap = "미니맵에 표시",
+        Families = "계열",
+        BeastsInN = "%s의 야수",
+        ShowHunterPets = "사냥꾼 야수 표시",
+        ShowsBeastsHunterCanTame = "사냥꾼이 길들일 수 있는 야수를 지역 지도에 표시합니다. 가리키면 야수, 레벨, 계열을 볼 수 있습니다.",
+        OnePerBeastOneDot = "야수마다 하나: 야수가 나오는 곳의 가운데에 점 하나.",
+        AllSpawnsDotForEvery = "모든 출현 위치: 야수가 나올 수 있는 모든 곳에 점 하나씩.",
+        ShowsHunterPetsNearYou = "주변의 사냥꾼 야수를 미니맵에 표시합니다. 세계 지도에서 꺼 두었어도 표시됩니다. 세계 지도의 표시가 끔이면 미니맵에는 야수마다 점 하나가 표시됩니다.",
+        WhichHunterPets = "표시할 사냥꾼 야수",
+        ShowsAllHunterPetsOnly = "모든 사냥꾼 야수, 희귀한 것만, 또는 희귀하지 않은 것만 표시합니다.",
+        YouCanAlsoChangeThese = "세계 지도 오른쪽 위의 버튼으로도 바꿀 수 있습니다.",
+    },
+    MapButton = {
+        ClickToChooseWhatMap = "클릭하여 지도에 표시할 항목을 고릅니다.",
+        ShiftAndDragToMove = "Shift를 누른 채 끌어서 버튼을 옮깁니다.",
+    },
+    Families = {
+        Bat = "박쥐",
+        Bear = "곰",
+        BirdOfPrey = "맹금",
+        Boar = "멧돼지",
+        CarrionBird = "독수리",
+        Cat = "살쾡이",
+        Crab = "게",
+        Crocolisk = "악어",
+        Fox = "여우",
+        Gorilla = "고릴라",
+        Hyena = "하이에나",
+        Raptor = "랩터",
+        Scorpid = "전갈",
+        Spider = "거미",
+        Tallstrider = "타조",
+        Turtle = "거북",
+        WindSerpent = "천둥매",
+        Wolf = "늑대",
+    },
+})

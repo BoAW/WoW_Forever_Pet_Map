@@ -13,20 +13,27 @@ local ICON = "Interface\\Icons\\Ability_Hunter_BeastTaming"
 local MENU_HEIGHT = 400
 
 local MODES = {
-    { value = "off", label = L["Off"] },
-    { value = "approximate", label = L["One per beast"] },
-    { value = "all", label = L["All spawns"] },
+    { value = "off", label = L.PetMap.Off },
+    { value = "approximate", label = L.PetMap.OnePerBeast },
+    { value = "all", label = L.PetMap.AllSpawns },
 }
 local RARITIES = {
-    { value = "all", label = L["All"] },
-    { value = "rare", label = L["Rares only"] },
-    { value = "notRare", label = L["Not rares"] },
+    { value = "all", label = L.PetMap.All },
+    { value = "rare", label = L.PetMap.RaresOnly },
+    { value = "notRare", label = L.PetMap.NotRares },
 }
 
 local provider
 
 local function FormatLevels(minLevel, maxLevel)
     return ("%d-%d"):format(minLevel, maxLevel)
+end
+
+-- The name of a beast family in the game's language, by its key in HUNTER_PET_FAMILIES
+-- ("bird-of-prey" is L.Families.BirdOfPrey).
+local function FamilyText(familyKey)
+    local name = familyKey:gsub("%-(%a)", string.upper):gsub("^%a", string.upper)
+    return L.Families[name]
 end
 
 local function ColorText(text, color)
@@ -112,14 +119,14 @@ function ns.ShowBeastTooltip(owner, beast)
         GameTooltip:AddLine(LEVEL .. " " .. FormatLevels(beast.levels[1], beast.levels[2]), 1, 1, 1)
     end
     if family then
-        GameTooltip:AddLine(L[family.name], family.color[1], family.color[2], family.color[3])
+        GameTooltip:AddLine(FamilyText(beast.family), family.color[1], family.color[2], family.color[3])
     end
     if beast.rare and beast.elite then
-        GameTooltip:AddLine(L["Rare elite"], 1, 0.82, 0)
+        GameTooltip:AddLine(L.PetMap.RareElite, 1, 0.82, 0)
     elseif beast.rare then
-        GameTooltip:AddLine(L["Rare"], 1, 0.82, 0)
+        GameTooltip:AddLine(L.PetMap.Rare, 1, 0.82, 0)
     elseif beast.elite then
-        GameTooltip:AddLine(L["Elite"], 1, 0.82, 0)
+        GameTooltip:AddLine(L.PetMap.Elite, 1, 0.82, 0)
     end
     GameTooltip:Show()
 end
@@ -198,13 +205,13 @@ end
 
 local function AddButtonTooltip(tooltip)
     tooltip:AddLine("Pet Map")
-    tooltip:AddDoubleLine(L["Show"], FindChoice(MODES, PetMapDB.show).label, 1, 1, 1, 1, 1, 1)
-    tooltip:AddDoubleLine(L["Which"], FindChoice(RARITIES, PetMapDB.rarity).label, 1, 1, 1, 1, 1, 1)
-    tooltip:AddDoubleLine(L["Minimap"], PetMapDB.minimap and L["On"] or L["Off"], 1, 1, 1, 1, 1, 1)
+    tooltip:AddDoubleLine(L.PetMap.Show, FindChoice(MODES, PetMapDB.show).label, 1, 1, 1, 1, 1, 1)
+    tooltip:AddDoubleLine(L.PetMap.Which, FindChoice(RARITIES, PetMapDB.rarity).label, 1, 1, 1, 1, 1, 1)
+    tooltip:AddDoubleLine(L.PetMap.Minimap, PetMapDB.minimap and L.PetMap.On or L.PetMap.Off, 1, 1, 1, 1, 1, 1)
     if next(GetHidden("family")) or next(GetHidden("beast")) then
-        tooltip:AddLine(L["Some families or beasts are hidden."], 1, 0.82, 0)
+        tooltip:AddLine(L.PetMap.SomeFamiliesOrBeastsAre, 1, 0.82, 0)
     end
-    tooltip:AddLine(L["Click to choose."], 1, 1, 1)
+    tooltip:AddLine(L.PetMap.ClickToChoose, 1, 1, 1)
 end
 
 -- Changes the value through the setting itself, so the settings page follows.
@@ -247,10 +254,10 @@ local function AddTickSubmenu(root, title, kind, items)
         Update()
         return MenuResponse and MenuResponse.Refresh
     end
-    submenu:CreateButton(L["Show all"], function()
+    submenu:CreateButton(L.PetMap.ShowAll, function()
         return SetAll(false)
     end)
-    submenu:CreateButton(L["Hide all"], function()
+    submenu:CreateButton(L.PetMap.HideAll, function()
         return SetAll(true)
     end)
     submenu:CreateDivider()
@@ -269,7 +276,7 @@ end
 local function GetFamilyItems()
     local items = {}
     for key, family in pairs(ns.HUNTER_PET_FAMILIES) do
-        table.insert(items, { key = key, name = L[family.name], label = ColorText(L[family.name], family.color) })
+        table.insert(items, { key = key, name = FamilyText(key), label = ColorText(FamilyText(key), family.color) })
     end
     table.sort(items, function(a, b)
         return a.name < b.name
@@ -301,7 +308,7 @@ local function GetBeastItems(beasts)
             label = label .. " " .. FormatLevels(beast.levels[1], beast.levels[2])
         end
         if beast.rare then
-            label = label .. " (" .. L["Rare"] .. ")"
+            label = label .. " (" .. L.PetMap.Rare .. ")"
         end
         table.insert(items, { key = beast.name, label = label })
     end
@@ -311,22 +318,22 @@ end
 -- The choices in the menu of the round button on the world map, which Pet Map shares with
 -- Mini Tweaker and Flight Hub (map_button.lua).
 local function BuildMapMenu(root)
-    AddMenuSection(root, L["Show"], "show", MODES)
-    root:CreateCheckbox(L["Show on minimap"], function()
+    AddMenuSection(root, L.PetMap.Show, "show", MODES)
+    root:CreateCheckbox(L.PetMap.ShowOnMinimap, function()
         return PetMapDB.minimap
     end, function()
         SetOption("minimap", not PetMapDB.minimap)
         return MenuResponse and MenuResponse.Refresh
     end)
     root:CreateDivider()
-    AddMenuSection(root, L["Which"], "rarity", RARITIES)
+    AddMenuSection(root, L.PetMap.Which, "rarity", RARITIES)
     root:CreateDivider()
-    AddTickSubmenu(root, L["Families"], "family", GetFamilyItems())
+    AddTickSubmenu(root, L.PetMap.Families, "family", GetFamilyItems())
     local mapID = WorldMapFrame:GetMapID()
     local mapInfo = mapID and C_Map.GetMapInfo(mapID)
     local beasts = mapInfo and ns.HUNTER_PETS[ns.EnglishZoneName(mapID)]
     if beasts then
-        AddTickSubmenu(root, L["Beasts in %s"]:format(mapInfo.name), "beast", GetBeastItems(beasts))
+        AddTickSubmenu(root, L.PetMap.BeastsInN:format(mapInfo.name), "beast", GetBeastItems(beasts))
     end
 end
 
@@ -374,25 +381,25 @@ end
 local function RegisterSettings()
     local category, layout = Settings.RegisterVerticalLayoutCategory("Pet Map")
 
-    AddDropdown(category, "show", L["Show hunter pets"],
-        L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."]
-            .. "\n" .. L["One per beast: one dot in the middle of where the beast is found."]
-            .. "\n" .. L["All spawns: a dot for every place the beast can be found."],
+    AddDropdown(category, "show", L.PetMap.ShowHunterPets,
+        L.PetMap.ShowsBeastsHunterCanTame
+            .. "\n" .. L.PetMap.OnePerBeastOneDot
+            .. "\n" .. L.PetMap.AllSpawnsDotForEvery,
         "off", MODES)
     local minimapSetting = Settings.RegisterAddOnSetting(category, "PetMap_minimap", "minimap", PetMapDB,
-        "boolean", L["Show on minimap"], false)
+        "boolean", L.PetMap.ShowOnMinimap, false)
     -- Older clients name it CreateCheckBox.
     local createCheckbox = Settings.CreateCheckbox or Settings.CreateCheckBox
     createCheckbox(category, minimapSetting,
-        L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."])
+        L.PetMap.ShowsHunterPetsNearYou)
     minimapSetting:SetValueChangedCallback(Update)
-    AddDropdown(category, "rarity", L["Which hunter pets"],
-        L["Shows all hunter pets, only the rare ones or only those that are not rare."],
+    AddDropdown(category, "rarity", L.PetMap.WhichHunterPets,
+        L.PetMap.ShowsAllHunterPetsOnly,
         "all", RARITIES)
 
     local note = Settings.CreateElementInitializer("PetMapSettingsLineTemplate", {})
     hooksecurefunc(note, "InitFrame", function(_, frame)
-        frame.Text:SetText(L["You can also change these with the button in the top right corner of the world map."])
+        frame.Text:SetText(L.PetMap.YouCanAlsoChangeThese)
     end)
     layout:AddInitializer(note)
 

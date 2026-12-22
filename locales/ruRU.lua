@@ -1,55 +1,62 @@
+local _, ns = ...
+
 if GetLocale() ~= "ruRU" then
     return
 end
 
-local _, ns = ...
-local L = ns.L
-
-L["Bat"] = "Летучая мышь"
-L["Bear"] = "Медведь"
-L["Bird of Prey"] = "Сова"
-L["Boar"] = "Вепрь"
-L["Carrion Bird"] = "Падальщик"
-L["Cat"] = "Кошка"
-L["Crab"] = "Краб"
-L["Crocolisk"] = "Кроколиск"
-L["Fox"] = "Лиса"
-L["Gorilla"] = "Горилла"
-L["Hyena"] = "Гиена"
-L["Raptor"] = "Ящер"
-L["Scorpid"] = "Скорпид"
-L["Spider"] = "Паук"
-L["Tallstrider"] = "Долгоног"
-L["Turtle"] = "Черепаха"
-L["Wind Serpent"] = "Крылатый змей"
-L["Wolf"] = "Волк"
-L["Off"] = "Выкл."
-L["One per beast"] = "По одной на зверя"
-L["All spawns"] = "Все места появления"
-L["All"] = "Все"
-L["Rares only"] = "Только редкие"
-L["Not rares"] = "Кроме редких"
-L["Rare elite"] = "Редкий элитный"
-L["Rare"] = "Редкий"
-L["Elite"] = "Элитный"
-L["Show"] = "Показывать"
-L["Which"] = "Какие"
-L["Minimap"] = "Мини-карта"
-L["On"] = "Вкл."
-L["Some families or beasts are hidden."] = "Некоторые семейства или звери скрыты."
-L["Click to choose."] = "Щёлкните, чтобы выбрать."
-L["Show all"] = "Показать все"
-L["Hide all"] = "Скрыть все"
-L["Show on minimap"] = "Показывать на мини-карте"
-L["Families"] = "Семейства"
-L["Beasts in %s"] = "Звери: %s"
-L["Show hunter pets"] = "Показывать питомцев охотника"
-L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."] = "Показывает на картах зон зверей, которых может приручить охотник. Наведите курсор, чтобы увидеть зверя, его уровни и семейство."
-L["One per beast: one dot in the middle of where the beast is found."] = "По одной на зверя: одна точка в центре места, где водится зверь."
-L["All spawns: a dot for every place the beast can be found."] = "Все места появления: точка в каждом месте, где может быть зверь."
-L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."] = "Показывает питомцев охотника рядом с вами на мини-карте, даже если они выключены на карте мира. Если на карте мира «Показывать» выключено, на мини-карте по одной точке на зверя."
-L["Which hunter pets"] = "Какие питомцы охотника"
-L["Shows all hunter pets, only the rare ones or only those that are not rare."] = "Показывает всех питомцев охотника, только редких или только нередких."
-L["You can also change these with the button in the top right corner of the world map."] = "Это можно изменить и кнопкой в правом верхнем углу карты мира."
-L["Click to choose what the map shows."] = "Щёлкните, чтобы выбрать, что показывает карта."
-L["Shift and drag to move the button."] = "Shift и перетаскивание: передвинуть кнопку."
+ns.AddTexts({
+    PetMap = {
+        Off = "Выкл.",
+        OnePerBeast = "По одной на зверя",
+        AllSpawns = "Все места появления",
+        All = "Все",
+        RaresOnly = "Только редкие",
+        NotRares = "Кроме редких",
+        RareElite = "Редкий элитный",
+        Rare = "Редкий",
+        Elite = "Элитный",
+        Show = "Показывать",
+        Which = "Какие",
+        Minimap = "Мини-карта",
+        On = "Вкл.",
+        SomeFamiliesOrBeastsAre = "Некоторые семейства или звери скрыты.",
+        ClickToChoose = "Щёлкните, чтобы выбрать.",
+        ShowAll = "Показать все",
+        HideAll = "Скрыть все",
+        ShowOnMinimap = "Показывать на мини-карте",
+        Families = "Семейства",
+        BeastsInN = "Звери: %s",
+        ShowHunterPets = "Показывать питомцев охотника",
+        ShowsBeastsHunterCanTame = "Показывает на картах зон зверей, которых может приручить охотник. Наведите курсор, чтобы увидеть зверя, его уровни и семейство.",
+        OnePerBeastOneDot = "По одной на зверя: одна точка в центре места, где водится зверь.",
+        AllSpawnsDotForEvery = "Все места появления: точка в каждом месте, где может быть зверь.",
+        ShowsHunterPetsNearYou = "Показывает питомцев охотника рядом с вами на мини-карте, даже если они выключены на карте мира. Если на карте мира «Показывать» выключено, на мини-карте по одной точке на зверя.",
+        WhichHunterPets = "Какие питомцы охотника",
+        ShowsAllHunterPetsOnly = "Показывает всех питомцев охотника, только редких или только нередких.",
+        YouCanAlsoChangeThese = "Это можно изменить и кнопкой в правом верхнем углу карты мира.",
+    },
+    MapButton = {
+        ClickToChooseWhatMap = "Щёлкните, чтобы выбрать, что показывает карта.",
+        ShiftAndDragToMove = "Shift и перетаскивание: передвинуть кнопку.",
+    },
+    Families = {
+        Bat = "Летучая мышь",
+        Bear = "Медведь",
+        BirdOfPrey = "Сова",
+        Boar = "Вепрь",
+        CarrionBird = "Падальщик",
+        Cat = "Кошка",
+        Crab = "Краб",
+        Crocolisk = "Кроколиск",
+        Fox = "Лиса",
+        Gorilla = "Горилла",
+        Hyena = "Гиена",
+        Raptor = "Ящер",
+        Scorpid = "Скорпид",
+        Spider = "Паук",
+        Tallstrider = "Долгоног",
+        Turtle = "Черепаха",
+        WindSerpent = "Крылатый змей",
+        Wolf = "Волк",
+    },
+})

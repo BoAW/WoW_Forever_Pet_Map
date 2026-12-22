@@ -1,55 +1,62 @@
+local _, ns = ...
+
 if GetLocale() ~= "deDE" then
     return
 end
 
-local _, ns = ...
-local L = ns.L
-
-L["Bat"] = "Fledermaus"
-L["Bear"] = "Bär"
-L["Bird of Prey"] = "Raubvogel"
-L["Boar"] = "Eber"
-L["Carrion Bird"] = "Aasvogel"
-L["Cat"] = "Katze"
-L["Crab"] = "Krebs"
-L["Crocolisk"] = "Krokilisk"
-L["Fox"] = "Fuchs"
-L["Gorilla"] = "Gorilla"
-L["Hyena"] = "Hyäne"
-L["Raptor"] = "Raptor"
-L["Scorpid"] = "Skorpid"
-L["Spider"] = "Spinne"
-L["Tallstrider"] = "Weitschreiter"
-L["Turtle"] = "Schildkröte"
-L["Wind Serpent"] = "Windnatter"
-L["Wolf"] = "Wolf"
-L["Off"] = "Aus"
-L["One per beast"] = "Einer pro Tier"
-L["All spawns"] = "Alle Fundorte"
-L["All"] = "Alle"
-L["Rares only"] = "Nur seltene"
-L["Not rares"] = "Keine seltenen"
-L["Rare elite"] = "Seltene Elite"
-L["Rare"] = "Selten"
-L["Elite"] = "Elite"
-L["Show"] = "Anzeigen"
-L["Which"] = "Welche"
-L["Minimap"] = "Minimap"
-L["On"] = "An"
-L["Some families or beasts are hidden."] = "Einige Familien oder Tiere sind ausgeblendet."
-L["Click to choose."] = "Klicken zum Auswählen."
-L["Show all"] = "Alle anzeigen"
-L["Hide all"] = "Alle ausblenden"
-L["Show on minimap"] = "Auf der Minimap anzeigen"
-L["Families"] = "Familien"
-L["Beasts in %s"] = "Tiere in %s"
-L["Show hunter pets"] = "Jägertiere anzeigen"
-L["Shows the beasts a hunter can tame on the zone maps. Point at one to see the beast, its levels and its family."] = "Zeigt die Tiere, die ein Jäger zähmen kann, auf den Zonenkarten. Zeige auf eines, um das Tier, seine Stufen und seine Familie zu sehen."
-L["One per beast: one dot in the middle of where the beast is found."] = "Einer pro Tier: ein Punkt in der Mitte des Gebiets, in dem das Tier vorkommt."
-L["All spawns: a dot for every place the beast can be found."] = "Alle Fundorte: ein Punkt für jeden Ort, an dem das Tier vorkommen kann."
-L["Shows the hunter pets near you on the minimap, also when they are off on the world map. With the world map's Show set to Off, the minimap shows one dot per beast."] = "Zeigt die Jägertiere in deiner Nähe auf der Minimap, auch wenn sie auf der Weltkarte ausgeschaltet sind. Steht Anzeigen auf der Weltkarte auf Aus, zeigt die Minimap einen Punkt pro Tier."
-L["Which hunter pets"] = "Welche Jägertiere"
-L["Shows all hunter pets, only the rare ones or only those that are not rare."] = "Zeigt alle Jägertiere, nur die seltenen oder nur die nicht seltenen."
-L["You can also change these with the button in the top right corner of the world map."] = "Du kannst das auch mit dem Knopf oben rechts auf der Weltkarte ändern."
-L["Click to choose what the map shows."] = "Klicken, um auszuwählen, was die Karte zeigt."
-L["Shift and drag to move the button."] = "Umschalt gedrückt halten und ziehen, um den Knopf zu bewegen."
+ns.AddTexts({
+    PetMap = {
+        Off = "Aus",
+        OnePerBeast = "Einer pro Tier",
+        AllSpawns = "Alle Fundorte",
+        All = "Alle",
+        RaresOnly = "Nur seltene",
+        NotRares = "Keine seltenen",
+        RareElite = "Seltene Elite",
+        Rare = "Selten",
+        Elite = "Elite",
+        Show = "Anzeigen",
+        Which = "Welche",
+        Minimap = "Minimap",
+        On = "An",
+        SomeFamiliesOrBeastsAre = "Einige Familien oder Tiere sind ausgeblendet.",
+        ClickToChoose = "Klicken zum Auswählen.",
+        ShowAll = "Alle anzeigen",
+        HideAll = "Alle ausblenden",
+        ShowOnMinimap = "Auf der Minimap anzeigen",
+        Families = "Familien",
+        BeastsInN = "Tiere in %s",
+        ShowHunterPets = "Jägertiere anzeigen",
+        ShowsBeastsHunterCanTame = "Zeigt die Tiere, die ein Jäger zähmen kann, auf den Zonenkarten. Zeige auf eines, um das Tier, seine Stufen und seine Familie zu sehen.",
+        OnePerBeastOneDot = "Einer pro Tier: ein Punkt in der Mitte des Gebiets, in dem das Tier vorkommt.",
+        AllSpawnsDotForEvery = "Alle Fundorte: ein Punkt für jeden Ort, an dem das Tier vorkommen kann.",
+        ShowsHunterPetsNearYou = "Zeigt die Jägertiere in deiner Nähe auf der Minimap, auch wenn sie auf der Weltkarte ausgeschaltet sind. Steht Anzeigen auf der Weltkarte auf Aus, zeigt die Minimap einen Punkt pro Tier.",
+        WhichHunterPets = "Welche Jägertiere",
+        ShowsAllHunterPetsOnly = "Zeigt alle Jägertiere, nur die seltenen oder nur die nicht seltenen.",
+        YouCanAlsoChangeThese = "Du kannst das auch mit dem Knopf oben rechts auf der Weltkarte ändern.",
+    },
+    MapButton = {
+        ClickToChooseWhatMap = "Klicken, um auszuwählen, was die Karte zeigt.",
+        ShiftAndDragToMove = "Umschalt gedrückt halten und ziehen, um den Knopf zu bewegen.",
+    },
+    Families = {
+        Bat = "Fledermaus",
+        Bear = "Bär",
+        BirdOfPrey = "Raubvogel",
+        Boar = "Eber",
+        CarrionBird = "Aasvogel",
+        Cat = "Katze",
+        Crab = "Krebs",
+        Crocolisk = "Krokilisk",
+        Fox = "Fuchs",
+        Gorilla = "Gorilla",
+        Hyena = "Hyäne",
+        Raptor = "Raptor",
+        Scorpid = "Skorpid",
+        Spider = "Spinne",
+        Tallstrider = "Weitschreiter",
+        Turtle = "Schildkröte",
+        WindSerpent = "Windnatter",
+        Wolf = "Wolf",
+    },
+})

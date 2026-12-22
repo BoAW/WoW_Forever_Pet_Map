@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Version: 0.3.0
+## Version: 0.3.1
 ## Title: Pet Map
 ## Author: Féone Hunt - EU - PVE
 ## Notes: Shows where the beasts a hunter can tame are found on the zone maps and the minimap.
@@ -13,6 +13,7 @@
 ## SavedVariables: PetMapDB
 
 locales\locales.lua
+locales\enUS.lua
 locales\deDE.lua
 locales\frFR.lua
 locales\koKR.lua

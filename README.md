@@ -36,6 +36,7 @@ Pet Map works on its own. With Mini Tweaker or Flight Hub installed as well, the
 | File | What it does |
 | --- | --- |
 | `pet_map.toc` | The addon's name, version and the files it loads. |
+| `locales/` | The texts in each language. `enUS.lua` holds the English texts in groups, such as `L.Options.ShowMinimapButton`; the file for the game's language replaces the ones it translates, and a text without a translation is shown in English. |
 | `map_button.lua` | The button on the world map, shared with Mini Tweaker and Flight Hub. |
 | `pet_map.lua` | The dots on the zone maps, the menu of the button on the world map, and the options page. |
 | `minimap.lua` | The dots on the minimap. |
